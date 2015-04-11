@@ -68,3 +68,21 @@ The only remaining thing to do, and likely the reason you are reading this, is t
     obj.bind(myVehicle);
     
 The only tricky part is instantiating your object. 
+
+Next, we need to write our static wrapper function, and reference our instance:
+
+    namespace MyGame
+    {
+        class FBadAssedVehicleWrapper 
+        {
+            static void Accelerate(const Flathead::CallbackInfo &args)
+            {
+                ABadAssedVehicle *vehicle = Cast<ABadAssedVehicle>(args.Instance);
+                
+                // Do some amazing stuff with our vehicle
+                vehicle.Accelerate(args[0], args[1], args[3]);
+            }
+        }
+    }
+    
+With two new additions to the API we are now able to pass values into our instance via an exposed public function. If you add the static accessors into your class directly you also gain the flexibility of working with internal values and methods. 
