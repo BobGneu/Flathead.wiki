@@ -1,5 +1,5 @@
 
-##Instance Objects##Initial Steps
+##Initial Steps
 V8 and UE4 live in different worlds, and there is a level of technical understanding you have to have about C++, function pointers and how to reference your object. To begin with, exposing an object is pretty straight forward:
 
 **Example 1**
